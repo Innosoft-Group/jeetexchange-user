@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Tahoma;
+  src: url('/fonts/Tahoma.ttf');
+}
+
+@font-face {
+  font-family: tahomabd;
+  src: url('/fonts/tahomabd.ttf');
+}
+
+@layer base {
+  :root {
+    --primary-bgcolork: #fff;
+    --header-bgcolork: #072c50;
+    --secondary-bgcolork: #fec733;
+    --sidemenu-iconbg: #1f2c38;
+    --bodybg: #f8f7fa;
+    --primary-textcolork: #1f2c38;
+    --headermenu-textcolor: #fff;
+    --card-bg: #fff;
+    --minmax-textcolor: rgba(0, 0, 0, 0.5);
+    --minmax-textcolor-betslip: #404040;
+    --bg-1x2: #858585;
+    --event-textcolor: #000;
+    --odds-small-color: #000;
+    --section-bg: linear-gradient(#fec733, #fbac40);
+    --headermenu-bottomborder: #fbac40;
+    --sidetree-bg: #2b293c;
+    --text-white: #000;
+    --text-black: #000;
+    --text-green: #05a30b;
+    --text-red: #ca1616;
+    --suspended-bg: rgb(0 0 0 / 52%);
+    --suspended-text: #fff;
+    --cashout-btn-bg: #d7e8f4;
+    --fancy-text: #bcbcbc;
+    --btn-dark-bg: #fff;
+    --model-boxshadow: #ffee00a3;
+    --login-input-bg: #fff;
+    --login-input-border: #2b293c;
+    --keypad-bg: #fff;
+    --inplay-horse-btn-bg: #b4c1cd;
+    --text-white-hover: #000000;
+    --btn-dropshadow: drop-shadow(1px 2px 4px #ababab);
+    --balance-box: #fff;
+    --mobile-footerbg: #18162a;
+    --minimumamount: #3c3c3c;
+    --bottomborder: #d9d9d9;
+    --table-border-color: #dee2e6;
+    --mobilebetslip-bg: #1f2c38;
+    --mobilebetslip-btnactive: #fec733;
+    --mobilebetslip-textcolor: #fff;
+    --paginationbg: #dee2e6;
+    --paginationtextcolor: #fff;
+    --bannerbtn-text: #000;
+    --popup-profilebox: #fff;
+    --popup-profiletextwhite: #18162a;
+    --inputborder-color: #fec733;
+    --newloginheadercolor: hsl(0deg 0% 0%);
+    --marquee-bg: #eaad07;
+    --model-bg: #fff;
+    --rememberme-text-color: #000;
+    --register-text-colour: #000;
+    --register-bottom-border: #000;
+    --fancypartbg: #ccd5e1;
+    --upload-icon-color: #000;
+    --font-sans:
+      system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans',
+      'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji';
+  }
+
+  .dark {
+    --primary-bgcolork: #005199;
+    --header-bgcolork: #005199;
+    --card-bg: #005199;
+    --btn-dark-bg: #005199;
+    --login-input-bg: #005199;
+    --secondary-bgcolork: #fec733;
+    --sidemenu-iconbg: #1f2c38;
+    --bodybg: #000000;
+    --primary-textcolork: #fff;
+    --headermenu-textcolor: #fff;
+    --minmax-textcolor: rgba(240, 240, 240, 0.5);
+    --minmax-textcolor-betslip: rgba(0, 0, 0, 0.5);
+    --bg-1x2: #858585;
+    --event-textcolor: #ffffff;
+    --odds-small-color: #000;
+    --section-bg: linear-gradient(#fec733, #fbac40);
+    --headermenu-bottomborder: #fbac40;
+    --sidetree-bg: #2b293c;
+    --text-white: #fff;
+    --text-black: #000;
+    --text-green: #05a30b;
+    --text-red: #ca1616;
+    --suspended-bg: rgb(0 0 0 / 52%);
+    --suspended-text: #fff;
+    --cashout-btn-bg: #d7e8f4;
+    --fancy-text: #bcbcbc;
+    --model-boxshadow: #ffee00a3;
+    --login-input-border: #636173;
+    --keypad-bg: #363a3d;
+    --inplay-horse-btn-bg: #b4c1cd;
+    --text-white-hover: #fff;
+    --btn-dropshadow: drop-shadow(1px 2px 4px #ffd04e);
+    --balance-box: #2a2942;
+    --mobile-footerbg: #1b1d32;
+    --minimumamount: #fff;
+    --bottomborder: #313131;
+    --table-border-color: #dee2e6;
+    --mobilebetslip-bg: #1f2c38;
+    --mobilebetslip-btnactive: #fec733;
+    --mobilebetslip-textcolor: #fff;
+    --paginationbg: #1f2c38;
+    --paginationtextcolor: #fff;
+    --bannerbtn-text: #fff;
+    --popup-profilebox: #18162a;
+    --popup-profiletextwhite: #fff;
+    --inputborder-color: hsl(0deg 0% 50.08%);
+    --newloginheadercolor: hsl(0, 0%, 100%);
+    --marquee-bg: #eaad07;
+    --model-bg: #18162a;
+    --rememberme-text-color: #fff;
+    --register-text-colour: #fff;
+    --register-bottom-border: #fff;
+    --fancypartbg: #5a5a5a;
+    --upload-icon-color: #fff;
+  }
+
+  * {
+    border-color: var(--bottomborder);
+  }
+
+  body {
+    background: var(--bodybg);
+    color: var(--primary-textcolork);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .animate-fade-in {
+    @apply animate-in fade-in duration-200;
+  }
+
+  .animate-slide-up {
+    @apply animate-in slide-in-from-bottom-4 duration-300;
+  }
+
+  .animate-slide-down {
+    @apply animate-in slide-in-from-top-4 duration-300;
+  }
+
+  .animate-slide-left {
+    @apply animate-in slide-in-from-right-4 duration-300;
+  }
+
+  .animate-slide-right {
+    @apply animate-in slide-in-from-left-4 duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  height: 0.3em;
+  width: 0.3em;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #424242;
+  border-radius: 50px;
+}
+
+.container-fluid {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.maintitlebgimage {
+  background-image: url('/images/titlebg.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  color: #fff;
+
+  width: 100%;
+}
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinner[type='number'] {
+  -moz-appearance: textfield;
+}

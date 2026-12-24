@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "Win365 - World Number 1 Exchange Platform",
+  "short_name": "Win365",
+  "description": "Win365 - World Number 1 Exchange Platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#072E50",
+  "theme_color": "#253926",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logowin365.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logowin365.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logowin365.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logowin365.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
