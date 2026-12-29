@@ -76,7 +76,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
                 </span>
                 <Link to="/">
                   <img
-                    src="/images/logowin365.png"
+                    src="/images/jeetexchange-logo.png"
                     className="max-h-[37px] md:max-h-[47px]"
                     alt=""
                   />

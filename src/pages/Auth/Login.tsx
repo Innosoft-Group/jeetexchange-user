@@ -31,7 +31,7 @@ function Login() {
 
       <div className="relative z-10 w-full max-w-[400px] rounded-2xl border-[1px] border-secondaryBg bg-[#18162A] px-6 py-8 shadow-2xl">
         <Link to="/" className="flex justify-center">
-          <img src="/images/logowin365.png" alt="logo" className="h-12 w-auto" />
+          <img src="/images/jeetexchange-logo.png" alt="logo" className="h-12 w-auto" />
         </Link>
 
         <div className="mt-6 flex flex-col items-center text-center">
