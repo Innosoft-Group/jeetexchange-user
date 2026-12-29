@@ -65,6 +65,7 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 - Enabled registration from the login page and from referral links. The referral code now survives the redirect to login and is pre-filled.
 - Casino games are list-only: clicking a game, or opening a game link directly, shows a friendly message and starts no game session.
 - Added this tracker.
+- The live scorecard on the match page now resizes to fit its content (`src/hooks/useScorecardAutoHeight.ts`, used by `LiveScoreCard.tsx`). If the scorecard provider doesn't report a height, the old fixed height and arrow button are used.
 - App name and link now come from `.env`. Replaced "Win365.win" in the referral message and the unused `VITE_APP_URL`.
 
 ### Earlier
