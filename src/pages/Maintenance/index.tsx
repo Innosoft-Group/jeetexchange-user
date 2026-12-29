@@ -20,7 +20,7 @@ export function MaintenancePage() {
           <div className="px-6 py-10 sm:px-10 sm:py-12 text-center">
             {/* Logo */}
             <div className="flex justify-center mb-8">
-              <img src="/images/logowin365.png" alt={APP_NAME} className=" w-32" />
+              <img src="/images/jeetexchange-logo.png" alt={APP_NAME} className=" w-32" />
             </div>
 
             {/* Icon badge */}

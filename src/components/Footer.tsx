@@ -8,7 +8,7 @@ const Footer = () => {
         <div>
           {/* <img
             className="w-[240px] md:w-[300px] h-auto dark:hidden"
-            src="/images/logowin365.png"
+            src="/images/jeetexchange-logo.png"
             alt=""
           /> */}
         </div>
