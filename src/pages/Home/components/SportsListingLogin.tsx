@@ -26,13 +26,14 @@ type SportSection = MatchSection | RaceSection;
 const SportsListingLogin = () => {
   const { cricketEvents, footballEvents, tennisEvents, isLoading } = useFixtureData();
 
+  // Racing is hidden for now, so don't poll for it. Drop `skip` when restoring the sections below.
   const { data: horseData, isLoading: horseLoading } = useGetRacesQuery(
     { sportName: 'HorseRacing', status: 'ACTIVE' },
-    { pollingInterval: 10000 }
+    { skip: true, pollingInterval: 10000 }
   );
   const { data: greyhoundData, isLoading: greyhoundLoading } = useGetRacesQuery(
     { sportName: 'Greyhound', status: 'ACTIVE' },
-    { pollingInterval: 10000 }
+    { skip: true, pollingInterval: 10000 }
   );
 
   const horseRacingRows = (horseData?.fixture ?? [])
@@ -45,8 +46,8 @@ const SportsListingLogin = () => {
 
   const sections: SportSection[] = [
     { label: 'Cricket', type: 'match', sportKey: 'cricket', events: cricketEvents.slice(0, 5) },
-    { label: 'Soccer', type: 'match', sportKey: 'football', events: footballEvents.slice(0, 5) },
-    { label: 'Tennis', type: 'match', sportKey: 'tennis', events: tennisEvents.slice(0, 5) },
+    // { label: 'Soccer', type: 'match', sportKey: 'football', events: footballEvents.slice(0, 5) },
+    // { label: 'Tennis', type: 'match', sportKey: 'tennis', events: tennisEvents.slice(0, 5) },
     // { label: 'Greyhound', type: 'race', sportKey: 'Greyhound', events: greyhoundRows },
     // { label: 'Horse Racing', type: 'race', sportKey: 'HorseRacing', events: horseRacingRows },
   ];

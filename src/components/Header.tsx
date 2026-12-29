@@ -18,8 +18,8 @@ interface HeaderProps {
 // Maps a headerItems/mobileHeaderItems title to the sport key used by /fixture/counts
 const sportCountKey: Record<string, string> = {
   cricket: 'Cricket',
-  soccer: 'Soccer',
-  tennis: 'Tennis',
+  // soccer: 'Soccer',
+  // tennis: 'Tennis',
   // horse: 'HorseRacing',
   // greyhound: 'Greyhound',
 };

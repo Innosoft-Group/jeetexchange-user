@@ -29,13 +29,15 @@ import ModalManager from './components/ModalManager';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import ScrollToTop from './components/common/ScrollToTop';
 import { useBfcacheAuthGuard, useReferralRegisterModal } from '@/hooks';
-const sportsRoutes = ['Cricket', 'Football', 'Tennis'];
+// Only cricket is live for now. Add 'Football' / 'Tennis' back to restore their pages.
+// const sportsRoutes = ['Cricket', 'Football', 'Tennis'];
+const sportsRoutes = ['Cricket'];
 
 const isMaintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE === 'true';
 
 export function App() {
   useBfcacheAuthGuard();
-  // useReferralRegisterModal();
+  useReferralRegisterModal();
 
   if (isMaintenanceMode) {
     return (

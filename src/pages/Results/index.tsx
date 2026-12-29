@@ -5,7 +5,8 @@ import Pagination from '@/components/common/Pagination';
 import { useGetResultsQuery } from '@/store/api/resultsApi';
 
 // const sportOptions = ['Cricket', 'Soccer', 'Tennis', 'Horse', 'Greyhound'];
-const sportOptions = ['Cricket', 'Soccer', 'Tennis'];
+// const sportOptions = ['Cricket', 'Soccer', 'Tennis'];
+const sportOptions = ['Cricket'];
 
 function Results() {
   const [activeDay, setActiveDay] = useState<'today' | 'yesterday'>('today');

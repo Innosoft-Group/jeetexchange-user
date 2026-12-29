@@ -5,14 +5,14 @@ import { EventItem, useGetEventsQuery } from '@/store/api/eventsApi';
 
 const sportIconMap: Record<string, string> = {
   cricket: '/images/header/cricket-icon.png',
-  soccer: '/images/header/soccer-icon.png',
-  tennis: '/images/header/tennis-icon.png',
+  // soccer: '/images/header/soccer-icon.png',
+  // tennis: '/images/header/tennis-icon.png',
 };
 
 const sportRouteMap: Record<string, string> = {
   cricket: 'cricket',
-  soccer: 'football',
-  tennis: 'tennis',
+  // soccer: 'football',
+  // tennis: 'tennis',
 };
 
 const formatEventDateTime = (isoString?: string) => {
@@ -122,7 +122,10 @@ const HeaderSearch = () => {
 
   const { data, isFetching } = useGetEventsQuery({ search: searchTerm }, { skip: !searchTerm });
 
-  const results = data?.fixture ?? [];
+  // Only show events for sports that currently have a page (see sportRouteMap)
+  const results = (data?.fixture ?? []).filter(
+    (event) => sportRouteMap[event.sport?.toLowerCase() ?? '']
+  );
   const showDropdown = isOpen && searchTerm.length > 0;
 
   const closeModal = () => {

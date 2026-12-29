@@ -32,7 +32,8 @@ const Inplay: React.FC<AllSportsProps> = ({ sportName }) => {
     setSearchTerm,
   } = useFixtureData(sportName);
 
-  const showRacing = !sportName;
+  // Racing is hidden for now. Restore with: const showRacing = !sportName;
+  const showRacing = false;
 
   const { data: horseData, isLoading: horseLoading } = useGetRacesQuery(
     { sportName: 'HorseRacing', inplay: true },
@@ -54,7 +55,9 @@ const Inplay: React.FC<AllSportsProps> = ({ sportName }) => {
       item?.markets?.length > 0 && !item.markets.some((m) => m?.name?.toLowerCase() === 'forecast')
   );
 
-  const hasAnyContent = allEvents.length > 0 || horseRows.length > 0 || greyhoundRows.length > 0;
+  // Only cricket is listed for now, so other sports must not count as content.
+  // const hasAnyContent = allEvents.length > 0 || horseRows.length > 0 || greyhoundRows.length > 0;
+  const hasAnyContent = cricketEvents.length > 0 || horseRows.length > 0 || greyhoundRows.length > 0;
 
   const allLoading = isLoading && (!showRacing || (horseLoading && greyhoundLoading));
 
@@ -88,12 +91,12 @@ const Inplay: React.FC<AllSportsProps> = ({ sportName }) => {
               {(!sportName || sportName === 'Cricket') && (
                 <CricketFixture matches={cricketEvents} sportName="cricket" />
               )}
-              {(!sportName || sportName === 'Football') && (
+              {/* {(!sportName || sportName === 'Football') && (
                 <CricketFixture matches={footballEvents} sportName="football" />
               )}
               {(!sportName || sportName === 'Tennis') && (
                 <CricketFixture matches={tennisEvents} sportName="tennis" />
-              )}
+              )} */}
               {/* {showRacing && (
                 <>
                   <SportsNameHeader sportName="HorseRacing" showColumns={false} />

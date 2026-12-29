@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { useCreateCasinoSessionMutation } from '@/store/api/casinoApi';
 import { useIsDemoUser } from '@/hooks/redux';
 import { getPlatform } from '@/utils';
+import { CASINO_PLAY_ENABLED, showCasinoUnavailableMessage } from '@/utils/casinoAvailability';
 
 export const useGame = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,6 +19,13 @@ export const useGame = () => {
   const gameProvider = searchParams.get('provider') || '';
 
   useEffect(() => {
+    // Covers direct links to /GAME/:id, which may have no history to go back to
+    if (!CASINO_PLAY_ENABLED) {
+      showCasinoUnavailableMessage();
+      navigate('/LIVECASINO', { replace: true });
+      return;
+    }
+
     if (!id) {
       toast.error('No game selected');
       navigate(-1);

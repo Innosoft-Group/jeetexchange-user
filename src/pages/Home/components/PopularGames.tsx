@@ -10,6 +10,7 @@ import Skeleton from '@/components/common/Skeleton';
 import { useIsAuthenticated, useIsDemoUser } from '@/hooks/redux';
 import { useGetCasinoGamesQuery } from '@/store/api/casinoApi';
 import { toast } from 'react-toastify';
+import { CASINO_PLAY_ENABLED, showCasinoUnavailableMessage } from '@/utils/casinoAvailability';
 
 const POPULAR_GAMES_CATEGORY = 'card';
 const POPULAR_GAMES_LIMIT = 10;
@@ -30,6 +31,10 @@ const PopularGames = () => {
   const games = data?.games ?? [];
 
   const handleGameClick = (game: { id: number; name: string; gameProviderName?: string }) => {
+    if (!CASINO_PLAY_ENABLED) {
+      showCasinoUnavailableMessage();
+      return;
+    }
     if (isDemoUser) {
       toast.error('Demo users are not allowed to play casino games.');
       return;

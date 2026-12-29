@@ -14,7 +14,16 @@ export function ProtectedRoute() {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    // Keep `?mode=register&refCode=...` from referral links so the sign-up form can pre-fill the code
+    const isReferralLink = new URLSearchParams(location.search).get('mode') === 'register';
+
+    return (
+      <Navigate
+        to={{ pathname: '/login', search: isReferralLink ? location.search : '' }}
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
   return <Outlet />;

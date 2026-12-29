@@ -376,4 +376,4 @@ Built with these amazing technologies:
 
 This template provides everything you need for a production-ready React application. From authentication to theming, from forms to data tables, it's all here and ready to scale with your team.
 
-Happy coding! 💻# win365-user
+Happy coding! 💻# JeetExchange-user

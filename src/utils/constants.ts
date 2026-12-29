@@ -17,18 +17,18 @@ export const headerItems = [
     path: '/sports/cricket',
     imgUrl: '/images/header/cricket-icon.png',
   },
-  {
-    id: 4,
-    title: 'soccer',
-    path: '/sports/football',
-    imgUrl: '/images/header/soccer-icon.png',
-  },
-  {
-    id: 5,
-    title: 'tennis',
-    path: '/sports/tennis',
-    imgUrl: '/images/header/tennis-icon.png',
-  },
+  // {
+  //   id: 4,
+  //   title: 'soccer',
+  //   path: '/sports/football',
+  //   imgUrl: '/images/header/soccer-icon.png',
+  // },
+  // {
+  //   id: 5,
+  //   title: 'tennis',
+  //   path: '/sports/tennis',
+  //   imgUrl: '/images/header/tennis-icon.png',
+  // },
   // {
   //   id: 6,
   //   title: 'horse',
@@ -104,18 +104,18 @@ export const mobileHeaderItems = [
     path: '/sports/cricket',
     imgUrl: '/images/header/cricket-icon.png',
   },
-  {
-    id: 3,
-    title: 'soccer',
-    path: '/sports/football',
-    imgUrl: '/images/header/soccer-icon.png',
-  },
-  {
-    id: 4,
-    title: 'tennis',
-    path: '/sports/tennis',
-    imgUrl: '/images/header/tennis-icon.png',
-  },
+  // {
+  //   id: 3,
+  //   title: 'soccer',
+  //   path: '/sports/football',
+  //   imgUrl: '/images/header/soccer-icon.png',
+  // },
+  // {
+  //   id: 4,
+  //   title: 'tennis',
+  //   path: '/sports/tennis',
+  //   imgUrl: '/images/header/tennis-icon.png',
+  // },
   // {
   //   id: 5,
   //   title: 'horse',

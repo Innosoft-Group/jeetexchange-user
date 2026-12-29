@@ -5,16 +5,16 @@ import { Icons } from '@/utils/Icons';
 import { useAppSelector, useClipboard } from '@/hooks';
 import { useIsDemoUser } from '@/hooks/redux';
 import { showToastMessage } from '@/helpers';
-
-const appUrl = import.meta.env.VITE_APP_URL as string | undefined;
+import { APP_LINK, APP_NAME } from '@/utils/appConfig';
 
 function Referral() {
   const referralCode = useAppSelector((state) => state.user.profile?.referralCode ?? '');
   const isDemoUser = useIsDemoUser();
   const { copy } = useClipboard();
 
-  const referralLink =
-    referralCode && appUrl ? `${appUrl}?mode=register&refCode=${referralCode}` : '';
+  const referralLink = referralCode
+    ? `${APP_LINK}/?mode=register&refCode=${encodeURIComponent(referralCode)}`
+    : '';
 
   const handleCopy = async (value: string, label: string) => {
     if (!value) return;
@@ -25,11 +25,11 @@ function Referral() {
   const buildShareMessage = (value: string, type: 'code' | 'link') => {
     const signUpLine =
       type === 'code'
-        ? `👉 Sign up using my referral code and start playing today:\n🔑 ${value}`
+        ? `👉 Sign up using my referral code and start playing today:\n🔑 ${value}\n🌐 ${APP_LINK}`
         : `👉 Sign up using my referral link and start playing today:\n🔗 ${value}`;
 
-    return `🎉 Join Win365.win – Your Ultimate Betting & Casino Destination! 🎯
-Experience the thrill of Sports Betting, Live Casino, Aviator, Slots, Roulette, and more on Win365.win.
+    return `🎉 Join ${APP_NAME} – Your Ultimate Betting & Casino Destination! 🎯
+Experience the thrill of Sports Betting, Live Casino, Aviator, Slots, Roulette, and more on ${APP_NAME}.
 ✅ Fast Registration
 ✅ Secure & Trusted Platform
 ✅ Instant Deposits & Fast Withdrawals

@@ -12,8 +12,8 @@ import { showToastMessage } from '@/helpers';
 const categoryMenu = [
   { label: 'All', value: 'All' },
   { label: 'Cricket', value: 'Cricket' },
-  { label: 'Football', value: 'Soccer' },
-  { label: 'Tennis', value: 'Tennis' },
+  // { label: 'Football', value: 'Soccer' },
+  // { label: 'Tennis', value: 'Tennis' },
   // { label: 'Greyhound', value: 'Greyhound' },
   // { label: 'Horse Racing', value: 'HorseRacing' },
 ];

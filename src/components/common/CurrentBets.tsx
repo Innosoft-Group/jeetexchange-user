@@ -34,8 +34,8 @@ const CurrentBets = ({ setOpenBetsCount }: Props) => {
   // ProfitLossItem
   const sportRouteMap: Record<string, string> = {
     Cricket: 'cricket',
-    Soccer: 'football',
-    Tennis: 'tennis',
+    // Soccer: 'football',
+    // Tennis: 'tennis',
   };
 
   const handleClick = (data: ProfitLossItem) => {

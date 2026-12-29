@@ -1,6 +1,6 @@
 import { FiTool, FiMail } from 'react-icons/fi';
 
-const APP_NAME = 'Win365';
+import { APP_NAME } from '@/utils/appConfig';
 
 export function MaintenancePage() {
   const message =

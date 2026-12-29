@@ -46,7 +46,7 @@ export const useRegister = () => {
       firstName: '',
       lastName: '',
       username: '',
-      referralCode: '',
+      referralCode: referralCode ?? '',
       otp: '',
       phone: '',
       password: '',

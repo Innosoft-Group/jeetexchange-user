@@ -13,6 +13,7 @@ import { useIsAuthenticated } from '@/hooks/redux';
 import { useIsDemoUser } from './redux';
 import { clearCasinoGameDetail, setIsUrlFetched } from '@/store/slices/casinoGameDetailSlice';
 import { toast } from 'react-toastify';
+import { CASINO_PLAY_ENABLED, showCasinoUnavailableMessage } from '@/utils/casinoAvailability';
 import { CASINO_PAGE_PROVIDERS, CasinoPageType } from '@/utils/casinoProviders';
 
 export const useCasinoGames = (pageType: CasinoPageType) => {
@@ -139,6 +140,10 @@ export const useCasinoGames = (pageType: CasinoPageType) => {
 
   const handleGameClick = useCallback(
     async (id: number, provider?: string) => {
+      if (!CASINO_PLAY_ENABLED) {
+        showCasinoUnavailableMessage();
+        return;
+      }
       if (isDemoUser) {
         toast.error('Demo users are not allowed to play casino games.');
         return;

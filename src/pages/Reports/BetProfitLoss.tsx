@@ -9,8 +9,8 @@ import PageSizeSelector from '@/components/common/PageSizeSelector';
 
 const sportOptions = [
   { label: 'Cricket', value: 'Cricket' },
-  { label: 'Football', value: 'Soccer' },
-  { label: 'Tennis', value: 'Tennis' },
+  // { label: 'Football', value: 'Soccer' },
+  // { label: 'Tennis', value: 'Tennis' },
   // { label: 'Greyhound', value: 'Greyhound' },
   // { label: 'Horse Racing', value: 'HorseRacing' },
   { label: 'Casino', value: 'Casino' },

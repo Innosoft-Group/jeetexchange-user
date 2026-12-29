@@ -14,8 +14,8 @@ const SportsFilterBar: React.FC<SportsFilterBarProps> = ({ activeTab, setActiveT
   const tabs: { id: SportName; label: string; icon?: string }[] = [
     { id: 'all', label: 'All' },
     { id: 'cricket', label: 'Cricket', icon: CricketIcon },
-    { id: 'football', label: 'Football', icon: FootballIcon },
-    { id: 'tennis', label: 'Tennis', icon: TennisIcon },
+    // { id: 'football', label: 'Football', icon: FootballIcon },
+    // { id: 'tennis', label: 'Tennis', icon: TennisIcon },
     // { id: 'greyhound', label: 'Grey Hound', icon: GreyhoundIcon },
     // { id: 'horse', label: 'Horse Race matches', icon: HorseIcon },
   ];

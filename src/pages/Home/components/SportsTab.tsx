@@ -9,16 +9,16 @@ const SportsTab = () => {
       name: 'Cricket',
       imgUrl: '/images/home/tabs/cicon.png',
     },
-    {
-      id: 2,
-      name: 'Soccer',
-      imgUrl: '/images/home/tabs/sportsgame-icon.svg',
-    },
-    {
-      id: 3,
-      name: 'Tennis',
-      imgUrl: '/images/home/tabs/ticon.png',
-    },
+    // {
+    //   id: 2,
+    //   name: 'Soccer',
+    //   imgUrl: '/images/home/tabs/sportsgame-icon.svg',
+    // },
+    // {
+    //   id: 3,
+    //   name: 'Tennis',
+    //   imgUrl: '/images/home/tabs/ticon.png',
+    // },
     // {
     //   id: 4,
     //   name: 'Horse Racing',

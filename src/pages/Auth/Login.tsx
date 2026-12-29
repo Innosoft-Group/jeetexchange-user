@@ -92,7 +92,7 @@ function Login() {
           </button> */}
         </form>
 
-        {/* <div className="mt-6 text-center text-xs">
+        <div className="mt-6 text-center text-xs">
           <span className="text-gray-300">Don't have an account? </span>
           <button
             type="button"
@@ -101,7 +101,7 @@ function Login() {
           >
             Sign up
           </button>
-        </div> */}
+        </div>
       </div>
     </div>
   );

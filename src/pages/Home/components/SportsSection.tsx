@@ -15,16 +15,16 @@ const SportsSection = () => {
       name: 'Cricket',
       imgUrl: '/images/sports-image/cricket.png',
     },
-    {
-      id: 2,
-      name: 'Soccer',
-      imgUrl: '/images/sports-image/soccer.png',
-    },
-    {
-      id: 3,
-      name: 'Tennis',
-      imgUrl: '/images/sports-image/tennis.png',
-    },
+    // {
+    //   id: 2,
+    //   name: 'Soccer',
+    //   imgUrl: '/images/sports-image/soccer.png',
+    // },
+    // {
+    //   id: 3,
+    //   name: 'Tennis',
+    //   imgUrl: '/images/sports-image/tennis.png',
+    // },
     // {
     //   id: 4,
     //   name: 'Horse Racing',

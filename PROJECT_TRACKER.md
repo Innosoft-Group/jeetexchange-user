@@ -1,0 +1,73 @@
+# JeetExchange User Panel: Project Tracker
+
+Current state of the panel and a log of changes. Update it with every change: adjust the status table, then add an entry at the top of the change log.
+
+_Last updated: 2026-12-29_
+
+## Current status
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Cricket | Live | Only sport offered |
+| Soccer, Tennis | Hidden | Commented out; their URLs show the 404 page |
+| Horse Racing, Greyhound | Hidden | Were already commented out; background requests now stopped too |
+| Registration | Enabled | "Sign up" on the login page, plus referral links |
+| Casino | List only | Clicking a game shows a "coming soon" message |
+| Deposit, Withdraw | Hidden | Commented out before this log started |
+| Forgot password, Demo login | Hidden | Commented out before this log started |
+
+## Environment settings
+
+Set in `.env` and read through `src/utils/appConfig.ts`. Rebuild after changing them.
+
+| Variable | Used for | Staging value |
+| --- | --- | --- |
+| `VITE_APP_NAME` | Name in the referral share message and maintenance page | `JeetExchange` |
+| `VITE_APP_LINK` | Referral links; falls back to the current domain if not set | `https://staging.jeetexchange.online/` |
+
+## How to turn things back on
+
+### Casino play
+
+Set `CASINO_PLAY_ENABLED` to `true` in `src/utils/casinoAvailability.ts`. The message text is in the same file.
+
+### Soccer and Tennis
+
+Uncomment the soccer/tennis entries in:
+
+- Pages: `src/App.tsx` (`sportsRoutes`)
+- Menus: `src/utils/constants.ts`, `src/hooks/useSidebar.ts`
+- Header count and search: `src/components/Header.tsx`, `src/components/HeaderSearch.tsx`
+- Open bets links: `src/components/common/CurrentBets.tsx`
+- Home: `SportsListingLogin.tsx`, `SportsListing.tsx`, `SportsSection.tsx`, `SportsTab.tsx` in `src/pages/Home/components/`
+- In-Play: `src/pages/Inplay/index.tsx` (also restore `hasAnyContent`), `src/pages/Inplay/components/SportsFilterBar.tsx`
+- Filters: `BetHistory.tsx`, `UnsettledBet.tsx`, `BetProfitLoss.tsx` in `src/pages/Reports/`, and `src/pages/Results/index.tsx`
+
+### Horse Racing and Greyhound
+
+Uncomment the racing entries in the files above, plus the racing routes in `src/App.tsx` and `src/routes/index.tsx` and the types in `src/types/market.ts`. Then remove `skip: true` in `SportsListingLogin.tsx` and restore `showRacing` in `src/pages/Inplay/index.tsx`.
+
+## Open items
+
+- [ ] Test a full registration with a real phone number and OTP
+- [ ] Staging returned no casino games on 2026-12-29, so the casino page is empty there
+- [ ] Staging `/system` returned `{}` on 2026-12-29, so registration cannot be switched on or off from the backend
+- [ ] Set `VITE_APP_NAME` and `VITE_APP_LINK` in the `.env` on each server, then rebuild (`.env` is not in git)
+- [ ] Rules page still includes Soccer, Tennis and Horse Racing rules
+- [ ] `npm run lint` fails: `.eslintrc.cjs` extends a config that cannot be found
+
+## Change log
+
+### 2026-12-29
+
+- Hid Soccer and Tennis across menus, pages, search, reports and results; only Cricket remains.
+- Stopped background requests for Horse Racing and Greyhound.
+- Enabled registration from the login page and from referral links. The referral code now survives the redirect to login and is pre-filled.
+- Casino games are list-only: clicking a game, or opening a game link directly, shows a friendly message and starts no game session.
+- Added this tracker.
+- App name and link now come from `.env`. Replaced "Win365.win" in the referral message and the unused `VITE_APP_URL`.
+
+### Earlier
+
+- 2026-12-29: Updated favicons and logo to JeetExchange branding.
+- 2026-12-28: Renamed the app title to JeetExchange.
