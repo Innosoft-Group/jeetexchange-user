@@ -2,7 +2,7 @@
 
 Current state of the panel and a log of changes. Update it with every change: adjust the status table, then add an entry at the top of the change log.
 
-_Last updated: 2026-12-29_
+_Last updated: 2026-12-30_
 
 ## Current status
 
@@ -57,6 +57,10 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 - [ ] `npm run lint` fails: `.eslintrc.cjs` extends a config that cannot be found
 
 ## Change log
+
+### 2026-12-30
+
+- Replaced the In-Play football icon with the new red cricket ball "LIVE" image in the header menu, sidebar and mobile footer (`inplay-icon.png` in `public/images/header/` and `public/images/sidebar/`).
 
 ### 2026-12-29
 
