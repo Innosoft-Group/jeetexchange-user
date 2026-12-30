@@ -13,6 +13,7 @@ _Last updated: 2026-12-30_
 | Horse Racing, Greyhound | Hidden | Were already commented out; background requests now stopped too |
 | Registration | Enabled | "Sign up" on the login page, plus referral links |
 | Casino | List only | Clicking a game shows a "coming soon" message |
+| Casino Bet History, Commission reports | Hidden | Commented out; their URLs show the 404 page |
 | Deposit, Withdraw | Hidden | Commented out before this log started |
 | Forgot password, Demo login | Hidden | Commented out before this log started |
 
@@ -30,6 +31,10 @@ Set in `.env` and read through `src/utils/appConfig.ts`. Rebuild after changing 
 ### Casino play
 
 Set `CASINO_PLAY_ENABLED` to `true` in `src/utils/casinoAvailability.ts`. The message text is in the same file.
+
+### Casino Bet History and Commission reports
+
+Uncomment their entries in `src/utils/constants.ts` (`profileDrawerItems`), `src/App.tsx` and `src/routes/index.tsx`.
 
 ### Soccer and Tennis
 
@@ -60,6 +65,8 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 
 ### 2026-12-30
 
+- Hid the Casino Bet History and Commission reports from the profile menu and disabled their pages.
+- Shortened the casino message to "Casino is coming soon".
 - Replaced the In-Play football icon with the new red cricket ball "LIVE" image in the header menu, sidebar and mobile footer (`inplay-icon.png` in `public/images/header/` and `public/images/sidebar/`).
 
 ### 2026-12-29

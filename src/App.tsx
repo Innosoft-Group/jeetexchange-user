@@ -10,13 +10,13 @@ import {
   GameDetailsPage,
   BetProfitLossPage,
   BetHistoryPage,
-  CasinoBetHistoryPage,
+  // CasinoBetHistoryPage,
   UnsettledBetPage,
   StakeSettingsPage,
   RulesPage,
   ChangePasswordPage,
   AccountStatementPage,
-  CommissionPage,
+  // CommissionPage,
   BonusStatementPage,
   ExportReportHistoryPage,
   ResultsPage,
@@ -87,11 +87,11 @@ export function App() {
             <Route path="/details/:game/:eventId" element={<RacingInside />} /> */}
 
             <Route path="/account-statement" element={<AccountStatementPage />} />
-            <Route path="/commission" element={<CommissionPage />} />
+            {/* <Route path="/commission" element={<CommissionPage />} /> */}
             <Route path="/bonus-statement" element={<BonusStatementPage />} />
             <Route path="/export-report-history" element={<ExportReportHistoryPage />} />
             <Route path="/bet-history" element={<BetHistoryPage />} />
-            <Route path="/casino-bet-history" element={<CasinoBetHistoryPage />} />
+            {/* <Route path="/casino-bet-history" element={<CasinoBetHistoryPage />} /> */}
             <Route path="/unsettled-bet" element={<UnsettledBetPage />} />
             <Route path="/profit-loss" element={<BetProfitLossPage />} />
             <Route path="/stake-settings" element={<StakeSettingsPage />} />

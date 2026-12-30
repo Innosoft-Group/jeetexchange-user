@@ -7,13 +7,13 @@ export const GamePage = loadable(() => import('@/pages/Game'));
 export const GameDetailsPage = loadable(() => import('@/pages/GameDetails'));
 export const BetProfitLossPage = loadable(() => import('@/pages/Reports/BetProfitLoss'));
 export const BetHistoryPage = loadable(() => import('@/pages/Reports/BetHistory'));
-export const CasinoBetHistoryPage = loadable(() => import('@/pages/Reports/CasinoBetHistory'));
+// export const CasinoBetHistoryPage = loadable(() => import('@/pages/Reports/CasinoBetHistory'));
 export const UnsettledBetPage = loadable(() => import('@/pages/Reports/UnsettledBet'));
 export const StakeSettingsPage = loadable(() => import('@/pages/StakeSettings'));
 export const RulesPage = loadable(() => import('@/pages/Rules'));
 export const ChangePasswordPage = loadable(() => import('@/pages/ChangePassword'));
 export const AccountStatementPage = loadable(() => import('@/pages/Reports/AccountStatement'));
-export const CommissionPage = loadable(() => import('@/pages/Reports/Commission'));
+// export const CommissionPage = loadable(() => import('@/pages/Reports/Commission'));
 export const BonusStatementPage = loadable(() => import('@/pages/BonusStatement'));
 export const ExportReportHistoryPage = loadable(
   () => import('@/pages/Reports/ExportReportHistory')

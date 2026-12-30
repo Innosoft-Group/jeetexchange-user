@@ -6,8 +6,7 @@ import { toast } from 'react-toastify';
  */
 export const CASINO_PLAY_ENABLED: boolean = false;
 
-const CASINO_UNAVAILABLE_MESSAGE =
-  'Casino games are coming soon! They are not available to play just yet. Thank you for your patience.';
+const CASINO_UNAVAILABLE_MESSAGE = 'Casino is coming soon';
 
 export const showCasinoUnavailableMessage = () => {
   // Fixed toastId so repeated taps don't stack the same message

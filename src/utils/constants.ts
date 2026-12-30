@@ -305,12 +305,12 @@ export const profileDrawerItems = [
     path: '/unsettled-bet',
     imgUrl: '/images/profile/unsettled-bet.svg',
   },
-  {
-    id: 5,
-    title: 'Casino Bet History',
-    path: '/casino-bet-history',
-    imgUrl: '/images/profile/bet-history.svg',
-  },
+  // {
+  //   id: 5,
+  //   title: 'Casino Bet History',
+  //   path: '/casino-bet-history',
+  //   imgUrl: '/images/profile/bet-history.svg',
+  // },
   {
     id: 6,
     title: 'Set Stake',
@@ -347,12 +347,12 @@ export const profileDrawerItems = [
     path: '/bonus-statement',
     imgUrl: '/images/profile/bonus-statement.svg',
   },
-  {
-    id: 12,
-    title: 'Commission',
-    path: '/commission',
-    imgUrl: '/images/profile/profit-loss-report.svg',
-  },
+  // {
+  //   id: 12,
+  //   title: 'Commission',
+  //   path: '/commission',
+  //   imgUrl: '/images/profile/profit-loss-report.svg',
+  // },
   {
     id: 13,
     title: 'Referral',
