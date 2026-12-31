@@ -1,13 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'react-toastify';
 import { RegisterFormData, registerSchema } from '@/utils/validations';
 import { useRegisterUserMutation, useSendOtpMutation } from '@/store/api/authApi';
 import { useOtpTimer } from '@/hooks/useOtpTimer';
-import { closeModal } from '@/store';
 
 const getErrorMessage = (err: any, fallback: string) => {
   const message = err?.data?.message;
@@ -17,7 +15,6 @@ const getErrorMessage = (err: any, fallback: string) => {
 
 export const useRegister = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
   const [params] = useSearchParams();
   const referralCode = params.get('refCode');
 
@@ -100,7 +97,6 @@ export const useRegister = () => {
       toast.success('Account created successfully!');
       reset();
       handleResetOtpField();
-      dispatch(closeModal());
       navigate('/login');
     } catch (err: any) {
       const message = getErrorMessage(err, 'Registration failed');

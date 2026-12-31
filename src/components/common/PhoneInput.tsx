@@ -36,7 +36,7 @@ const PhoneInput = ({ className, onChange, value, defaultCountry, disabled }: Ph
 
   return (
     <PhoneInputLib
-      inputProps={{ name: 'phone', autoComplete: 'tel' }}
+      inputProps={{ id: 'phone', name: 'phone', autoComplete: 'tel' }}
       value={(value || '').replace(/^\+/, '')}
       country={(defaultCountry || 'IN').toLowerCase()}
       onChange={handleChange}

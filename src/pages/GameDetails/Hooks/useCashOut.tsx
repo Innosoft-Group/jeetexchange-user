@@ -94,21 +94,31 @@ function simulate(
   };
 }
 
-const getOdds = (runner: Runner) => {
+const minRisk = (c: Candidate) => Math.min(...Object.values(c.riskAfter));
+
+// Bookmaker-style markets quote odds as percentages (e.g. 384 = 3.84x)
+const isBookmakerMarket = (market?: Market) =>
+  (market?.marketType ?? '').toLowerCase().includes('bookmaker') ||
+  (market?.marketName ?? '').toLowerCase().includes('bookmaker');
+
+const getOdds = (runner: Runner, isBookmaker: boolean) => {
   // formatRunners() only sets back/lay price-size arrays, not scalar backPrice1/layPrice1 fields.
   const backPrice1 = runner.back?.[runner.back.length - 1]?.price;
   const layPrice1 = runner.lay?.[0]?.price;
 
+  // Decimal odds must be above 1; bookmaker rates are percentages, so any positive value is valid
+  const floor = isBookmaker ? 0 : 1;
+
   return {
-    back: Number(backPrice1) > 1 ? Number(backPrice1) : null,
-    lay: Number(layPrice1) > 1 ? Number(layPrice1) : null,
+    back: Number(backPrice1) > floor ? Number(backPrice1) : null,
+    lay: Number(layPrice1) > floor ? Number(layPrice1) : null,
   };
 };
 
 function solve(
   runners: Runner[],
   book: Record<SelectionId, number>,
-  marketType?: string
+  isBookmaker = false
 ): HedgeOption | null {
   if (runners.length < 2) return null;
 
@@ -126,11 +136,10 @@ function solve(
   const diff = Math.abs(PA - PB);
   const worseIsA = PA < PB;
 
-  const oddsA = getOdds(A);
-  const oddsB = getOdds(B);
+  const oddsA = getOdds(A, isBookmaker);
+  const oddsB = getOdds(B, isBookmaker);
 
   const candidates: Candidate[] = [];
-  const isBookmaker = marketType === 'BOOKMAKER';
 
   const pushCandidate = (
     type: 'BACK' | 'LAY',
@@ -163,9 +172,12 @@ function solve(
 
   if (!candidates.length) return null;
 
-  const best = candidates.sort(
-    (a, b) => Math.min(...Object.values(b.riskAfter)) - Math.min(...Object.values(a.riskAfter))
-  )[0];
+  // Higher final profit first; on a tie prefer LAY
+  const best = [...candidates].sort((a, b) => {
+    const profitDiff = minRisk(b) - minRisk(a);
+    if (Math.abs(profitDiff) > epsilon) return profitDiff;
+    return (a.method === 'LAY' ? 0 : 1) - (b.method === 'LAY' ? 0 : 1);
+  })[0];
 
   if (!best) return null;
 
@@ -176,7 +188,7 @@ function solve(
     stake: round(best.stake),
     oddValue: round(best.odds),
     finalPositions: best.riskAfter,
-    finalProfit: round(Math.min(...Object.values(best.riskAfter))),
+    finalProfit: round(minRisk(best)),
   };
 }
 
@@ -200,8 +212,8 @@ export function useCashout(eventId?: string, marketData?: Market) {
 
   const bestOption = useMemo(() => {
     if (!book || runners.length < 2) return null;
-    return solve(runners, book, marketData?.marketType);
-  }, [book, runners, marketData?.marketType]);
+    return solve(runners, book, isBookmakerMarket(marketData));
+  }, [book, runners, marketData]);
 
   const isCashoutAvailable = !!exposureData?.find((book) => book.marketExternalId === marketId);
 
@@ -220,6 +232,9 @@ export function useCashout(eventId?: string, marketData?: Market) {
         marketId,
         marketName: marketData.marketName,
         marketType: 'NORMAL',
+        marketCategory: marketData.marketCategory,
+        min: marketData.min ?? marketData.minBetAmount,
+        max: marketData.max ?? marketData.maxBetAmount,
         selectionId: bestOption.selectionId,
         runnerName: runner.runnerName,
         rate: bestOption.oddValue,

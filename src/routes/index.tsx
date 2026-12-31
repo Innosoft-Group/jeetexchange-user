@@ -1,6 +1,8 @@
 import loadable from '@/utils/loadable';
 
 export const LoginPage = loadable(() => import('@/pages/Auth/Login'));
+export const SignupPage = loadable(() => import('@/pages/Auth/Signup'));
+export const ForgotPasswordPage = loadable(() => import('@/pages/Auth/ForgotPassword'));
 export const HomePage = loadable(() => import('@/pages/Home'));
 export const CasinoGames = loadable(() => import('@/pages/CasinoGames'));
 export const GamePage = loadable(() => import('@/pages/Game'));

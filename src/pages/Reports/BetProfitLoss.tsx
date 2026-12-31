@@ -13,7 +13,7 @@ const sportOptions = [
   // { label: 'Tennis', value: 'Tennis' },
   // { label: 'Greyhound', value: 'Greyhound' },
   // { label: 'Horse Racing', value: 'HorseRacing' },
-  { label: 'Casino', value: 'Casino' },
+  // { label: 'Casino', value: 'Casino' },
 ];
 // const entriesOptions = [10, 25, 50, 100];
 

@@ -14,12 +14,12 @@ export function ProtectedRoute() {
   }
 
   if (!isAuthenticated) {
-    // Keep `?mode=register&refCode=...` from referral links so the sign-up form can pre-fill the code
+    // Referral links (`?mode=register&refCode=...`) go to sign up, which pre-fills the code
     const isReferralLink = new URLSearchParams(location.search).get('mode') === 'register';
 
     return (
       <Navigate
-        to={{ pathname: '/login', search: isReferralLink ? location.search : '' }}
+        to={isReferralLink ? { pathname: '/signup', search: location.search } : '/login'}
         state={{ from: location }}
         replace
       />

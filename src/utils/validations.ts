@@ -39,7 +39,7 @@ export type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 
 export const forgotPasswordSchema = z
   .object({
-    mobile: z.string().min(1, 'Mobile number is required'),
+    mobile: z.string().min(8, 'Enter a valid phone number'),
     otp: z.string().regex(/^\d{6}$/, 'Enter the 6-digit OTP sent to your mobile'),
     newPassword: createPasswordSchema('New password'),
     confirmPassword: z.string().min(1, 'Please confirm your password'),

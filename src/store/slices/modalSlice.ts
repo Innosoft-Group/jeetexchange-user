@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-export type ModalName = 'register' | 'welcomeBanner' | 'forgotPassword' | 'changePassword';
+export type ModalName = 'welcomeBanner' | 'changePassword';
 
 interface ModalState {
   activeModal: ModalName | null;

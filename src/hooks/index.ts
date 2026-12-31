@@ -4,7 +4,7 @@ export { useThrottle, useThrottledValue } from './useThrottle';
 export { useClipboard, useAutoCopy } from './useClipboard';
 export { useLockBodyScroll } from './useLockBodyScroll';
 export { useBfcacheAuthGuard } from './useBfcacheAuthGuard';
-export { useReferralRegisterModal } from './useReferralRegisterModal';
+export { useReferralRedirect } from './useReferralRedirect';
 
 // Redux hooks
 export {

@@ -149,7 +149,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
                     </button>
                     {/* {systemSettings?.registration?.selection && (
                     <button
-                      onClick={() => dispatch(openModal({ name: 'register' }))}
+                      onClick={() => navigate('/signup')}
                       className="w-[90%] px-[25px] py-2 text-white text-[12px] sm:text-[14px] rounded-[50px] bg-[#111020] border border-secondaryBg flex items-center justify-center font-bold [filter:var(--btn-dropshadow)] hover:bg-[#fec733]"
                     >
                       Register

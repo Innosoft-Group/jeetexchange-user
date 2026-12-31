@@ -143,3 +143,17 @@
 .custom-phone-input.react-tel-input .special-label {
   display: none;
 }
+
+/* Login / sign up / forgot password: white field on the dark card.
+   Same specificity as the .dark rules above, so these must stay last. */
+.auth-panel .custom-phone-input.react-tel-input .form-control {
+  color: #000;
+  background: #fff;
+  border-color: #000;
+}
+.auth-panel .custom-phone-input.react-tel-input .flag-dropdown {
+  border-right-color: #000;
+}
+.auth-panel .custom-phone-input.react-tel-input .selected-flag .arrow {
+  border-top-color: rgba(0, 0, 0, 0.6);
+}

@@ -15,6 +15,7 @@ interface CustomInputTwoProps {
   className?: string;
   labelClassName?: string;
   inputClassName?: string;
+  toggleIconClassName?: string;
   error?: FieldError;
   inputRules?: {
     onlyNumber?: boolean;
@@ -37,6 +38,7 @@ const CustomInputTwo: React.FC<CustomInputTwoProps> = ({
   className = '',
   labelClassName = 'text-black dark:text-white',
   inputClassName = '',
+  toggleIconClassName = 'text-black/60 dark:text-white',
   inputRules,
   //   error,
   ...props
@@ -92,9 +94,9 @@ const CustomInputTwo: React.FC<CustomInputTwoProps> = ({
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
-                      <Icons.openEye className="!h-5 !w-5 text-black/60 dark:text-white" />
+                      <Icons.openEye className={cn('!h-5 !w-5', toggleIconClassName)} />
                     ) : (
-                      <Icons.closeEye className="!h-5 !w-5 text-black/60 dark:text-white" />
+                      <Icons.closeEye className={cn('!h-5 !w-5', toggleIconClassName)} />
                     )}
                   </Button>
                 )}

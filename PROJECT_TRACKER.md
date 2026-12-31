@@ -2,7 +2,7 @@
 
 Current state of the panel and a log of changes. Update it with every change: adjust the status table, then add an entry at the top of the change log.
 
-_Last updated: 2026-12-30_
+_Last updated: 2026-12-31_
 
 ## Current status
 
@@ -11,11 +11,12 @@ _Last updated: 2026-12-30_
 | Cricket | Live | Only sport offered |
 | Soccer, Tennis | Hidden | Commented out; their URLs show the 404 page |
 | Horse Racing, Greyhound | Hidden | Were already commented out; background requests now stopped too |
-| Registration | Enabled | "Sign up" on the login page, plus referral links |
+| Registration | Enabled | `/signup` page, linked from the login page; referral links open it too |
 | Casino | List only | Clicking a game shows a "coming soon" message |
 | Casino Bet History, Commission reports | Hidden | Commented out; their URLs show the 404 page |
 | Deposit, Withdraw | Hidden | Commented out before this log started |
-| Forgot password, Demo login | Hidden | Commented out before this log started |
+| Forgot password | Enabled | `/forgot-password` page, linked below the login password field |
+| Demo login | Hidden | Commented out before this log started |
 
 ## Environment settings
 
@@ -55,6 +56,7 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 ## Open items
 
 - [ ] Test a full registration with a real phone number and OTP
+- [ ] Test a full password reset with a real phone number and OTP
 - [ ] Staging returned no casino games on 2026-12-29, so the casino page is empty there
 - [ ] Staging `/system` returned `{}` on 2026-12-29, so registration cannot be switched on or off from the backend
 - [ ] Set `VITE_APP_NAME` and `VITE_APP_LINK` in the `.env` on each server, then rebuild (`.env` is not in git)
@@ -62,6 +64,14 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 - [ ] `npm run lint` fails: `.eslintrc.cjs` extends a config that cannot be found
 
 ## Change log
+
+### 2026-12-31
+
+- Forgot password now works like sign up: the OTP field appears only after the OTP is sent successfully.
+- Cash out (`useCashOut.tsx`) now matches rsplay: every bookmaker market is recognised by type or name, bookmaker rates of 1 or below are accepted, LAY is preferred when profit is equal, and the bet slip gets the market's min/max and category.
+- Sign up is now a page (`/signup`) in the same dark design as login, replacing the popup. Referral links open it with the code filled in.
+- Added a forgot password page (`/forgot-password`) in the same design, with a link below the password field on login. It replaces the unused popup.
+- Login, sign up and forgot password share `src/pages/Auth/components/AuthLayout.tsx` and stay dark in both site themes.
 
 ### 2026-12-30
 
