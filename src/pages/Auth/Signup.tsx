@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Controller } from 'react-hook-form';
-import { Loader2, UserPlus } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import CustomInput from '@/components/common/CustomInput';
 import CustomInputTwo from '@/components/common/CustomInputTwo';
 import OtpTimer from '@/components/common/OtpTimer';
@@ -46,7 +46,7 @@ function Signup() {
   ];
 
   return (
-    <AuthLayout icon={<UserPlus size={22} />} title="Sign Up" subtitle="Create your Account">
+    <AuthLayout  title="Sign Up" subtitle="Create your Account">
       <form onSubmit={handleSubmit(handleSubmitForm)} className="mt-6 space-y-4">
         {/* First + Last Name */}
         <div className="flex gap-2">

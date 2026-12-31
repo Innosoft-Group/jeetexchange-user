@@ -1,7 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Controller } from 'react-hook-form';
 import { BiLoaderCircle } from 'react-icons/bi';
-import { LockKeyhole } from 'lucide-react';
 import CustomInput from '@/components/common/CustomInput';
 import PhoneInput from '@/components/common/PhoneInput';
 import OtpTimer from '@/components/common/OtpTimer';
@@ -34,7 +33,6 @@ function ForgotPassword() {
 
   return (
     <AuthLayout
-      icon={<LockKeyhole size={22} />}
       title="Forgot Password"
       subtitle="Verify your phone number to set a new password"
     >

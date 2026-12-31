@@ -1,7 +1,5 @@
-import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BiLoaderCircle } from 'react-icons/bi';
-import { Icons } from '@/utils/Icons';
 import CustomInput from '@/components/common/CustomInput';
 import { useLoginPage } from './hooks/useLogin';
 import AuthLayout from './components/AuthLayout';
@@ -20,7 +18,6 @@ function Login() {
 
   return (
     <AuthLayout
-      icon={<Icons.Key size={22} />}
       title="Login To Continue"
       subtitle="Sign in to your Account"
     >
