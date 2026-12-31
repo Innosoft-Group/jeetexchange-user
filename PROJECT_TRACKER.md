@@ -67,6 +67,7 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 
 ### 2026-12-31
 
+- Match page now shows profit/loss under the extra markets: every number in number markets, and one worst-case figure for odd/even. It is calculated from the user's open bets with (odds - 1) x stake, because the exposure API only stores the maximum loss for these markets (`src/helpers/extraMarketExposure.ts`, `src/hooks/useExtraMarketExposure.ts`). It also updates while a stake is typed in the bet slip.
 - Forgot password now works like sign up: the OTP field appears only after the OTP is sent successfully.
 - Cash out (`useCashOut.tsx`) now matches rsplay: every bookmaker market is recognised by type or name, bookmaker rates of 1 or below are accepted, LAY is preferred when profit is equal, and the bet slip gets the market's min/max and category.
 - Sign up is now a page (`/signup`) in the same dark design as login, replacing the popup. Referral links open it with the code filled in.

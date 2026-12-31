@@ -18,6 +18,7 @@ import { IoClose } from 'react-icons/io5';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { useMarketExposureData } from '@/hooks/useMarketExposureData';
+import { useExtraMarketExposure } from '@/hooks/useExtraMarketExposure';
 interface InnerMarketRowProps {
   marketData: Market;
   runnersData: Runner;
@@ -74,7 +75,8 @@ const InnerMarketRow: React.FC<InnerMarketRowProps> = ({
     return n.toString();
   };
   const { getBooksetBySelectionId } = useMarketExposureData(marketData.marketId);
-  const exposure = getBooksetBySelectionId(runnersData?.selectionId ?? '');
+  const extraMarketExposure = useExtraMarketExposure(marketData, runnersData?.selectionId);
+  const exposure = extraMarketExposure ?? getBooksetBySelectionId(runnersData?.selectionId ?? '');
   const isOddEvenMarket = marketData?.gameType?.toLowerCase() === 'oddeven';
   return (
     <>
@@ -85,8 +87,7 @@ const InnerMarketRow: React.FC<InnerMarketRowProps> = ({
             className="text-[12px]  md:text-[14px] font-semibold  capitalize text-black dark:text-white"
           >
             <p>{runnerName}</p>
-            {marketCategory === 'FANCY' &&
-            (gameType?.toLowerCase() === 'session' || gameType?.toLowerCase() === 'fancy1') ? (
+            {marketCategory === 'FANCY' ? (
               <div className="flex items-center gap-1">
                 {exposure !== 0 && (
                   <span
@@ -95,18 +96,16 @@ const InnerMarketRow: React.FC<InnerMarketRowProps> = ({
                     {exposure.toFixed(2)}
                   </span>
                 )}
-                {marketCategory === 'FANCY' &&
-                  gameType?.toLowerCase() === 'session' &&
-                  exposureFromBookset !== 0 && (
-                    <button
-                      onClick={() => setOpenBookModal(true)}
-                      disabled={exposureFromBookset === 0}
-                      className="
+                {gameType?.toLowerCase() === 'session' && exposureFromBookset !== 0 && (
+                  <button
+                    onClick={() => setOpenBookModal(true)}
+                    disabled={exposureFromBookset === 0}
+                    className="
                 text-white disabled:opacity-30 bg-[#0DCAF0] rounded-[6px] px-1 py-0.5   text-[9px] md:text-11 shadow-xl font-bold flex items-center"
-                    >
-                      Book
-                    </button>
-                  )}
+                  >
+                    Book
+                  </button>
+                )}
               </div>
             ) : null}
           </div>
