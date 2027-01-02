@@ -5,7 +5,7 @@ import { useSidebar } from '@/hooks/useSidebar';
 import { useTheme } from '@/context/ThemeContext';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/store';
-import { useIsDemoUser, useIsSelfRegistered, useUserCreatedBy } from '@/hooks/redux';
+import { useCanDepositWithdraw } from '@/hooks/redux';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
 import { isIosDevice, isRunningStandalone } from '@/utils/pwaInstall';
 import { showToastMessage } from '@/helpers';
@@ -22,9 +22,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
   const { theme, toggleTheme } = useTheme();
 
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
-  const isDemoUser = useIsDemoUser();
-  const isSelfRegistered = useIsSelfRegistered();
-  const userCreatedBy = useUserCreatedBy();
+  const canDepositWithdraw = useCanDepositWithdraw();
 
   const { canInstall, promptInstall } = usePwaInstall();
 
@@ -246,50 +244,42 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
             </NavLink>
           </li>
 
-          {/* {isAuthenticated &&
-            !isDemoUser &&
-            (isSelfRegistered || userCreatedBy === 'OWNER'
-              ? systemSettings?.deposit?.selection
-              : true) && (
-              <li className="mb-[2px]">
-                <NavLink
-                  to="/deposit"
-                  onClick={() => setSidebarOpen(false)}
-                  className={({ isActive }) =>
-                    `hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] flex items-center w-full py-1 px-[10px] text-sm font-bold rounded-full ${
-                      isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
-                    }`
-                  }
-                >
-                  <span className="flex h-8 w-8 mr-[5px] bg-[#1f2c38] rounded-full justify-center items-center">
-                    <Icons.Deposit className="text-green-400" size={18} />
-                  </span>
-                  Deposit
-                </NavLink>
-              </li>
-            )} */}
-          {/* {isAuthenticated &&
-            !isDemoUser &&
-            (isSelfRegistered || userCreatedBy === 'OWNER'
-              ? systemSettings?.withdrawal?.selection
-              : true) && (
-              <li className="mb-[2px]">
-                <NavLink
-                  to="/withdraw"
-                  onClick={() => setSidebarOpen(false)}
-                  className={({ isActive }) =>
-                    `hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] flex items-center w-full py-1 px-[10px] text-sm font-bold rounded-full ${
-                      isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
-                    }`
-                  }
-                >
-                  <span className="flex h-8 w-8 mr-[5px] bg-[#1f2c38] rounded-full justify-center items-center">
-                    <Icons.Withdraw className="text-red-400" size={18} />
-                  </span>
-                  Withdraw
-                </NavLink>
-              </li>
-            )} */}
+          {isAuthenticated && canDepositWithdraw && (
+            <li className="mb-[2px]">
+              <NavLink
+                to="/deposit"
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] flex items-center w-full py-1 px-[10px] text-sm font-bold rounded-full ${
+                    isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
+                  }`
+                }
+              >
+                <span className="flex h-8 w-8 mr-[5px] bg-[#1f2c38] rounded-full justify-center items-center">
+                  <Icons.Deposit className="text-green-400" size={18} />
+                </span>
+                Deposit
+              </NavLink>
+            </li>
+          )}
+          {isAuthenticated && canDepositWithdraw && (
+            <li className="mb-[2px]">
+              <NavLink
+                to="/withdraw"
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] flex items-center w-full py-1 px-[10px] text-sm font-bold rounded-full ${
+                    isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
+                  }`
+                }
+              >
+                <span className="flex h-8 w-8 mr-[5px] bg-[#1f2c38] rounded-full justify-center items-center">
+                  <Icons.Withdraw className="text-red-400" size={18} />
+                </span>
+                Withdraw
+              </NavLink>
+            </li>
+          )}
         </ul>
 
         <ul className="w-full mt-auto pt-3 border-t border-black/10 dark:border-white/10 lg:mt-2 lg:pt-0 lg:border-t-0">

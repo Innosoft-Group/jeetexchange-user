@@ -17,7 +17,12 @@ export const useCurrentUser = () => useAppSelector((state) => state.auth.user);
 
 export const useIsSelfRegistered = () =>
   useAppSelector((state) => state.user.profile?.isSelfRegistered);
-export const useUserCreatedBy = () =>
-  useAppSelector((state) => state.user.profile?.createdBy ?? null);
 export const useIsDemoUser = () =>
   useAppSelector((state) => state.user?.profile?.role?.name?.toLowerCase() === 'demo');
+
+// Deposit and withdraw are only for users who signed up themselves (`isSelfRegistered` in /users/me)
+export const useCanDepositWithdraw = () => {
+  const isSelfRegistered = useIsSelfRegistered();
+  const isDemoUser = useIsDemoUser();
+  return isSelfRegistered === true && !isDemoUser;
+};

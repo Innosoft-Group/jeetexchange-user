@@ -2,7 +2,7 @@
 
 Current state of the panel and a log of changes. Update it with every change: adjust the status table, then add an entry at the top of the change log.
 
-_Last updated: 2026-12-31_
+_Last updated: 2027-01-02_
 
 ## Current status
 
@@ -14,7 +14,7 @@ _Last updated: 2026-12-31_
 | Registration | Enabled | `/signup` page, linked from the login page; referral links open it too |
 | Casino | List only | Clicking a game shows a "coming soon" message |
 | Casino Bet History, Commission reports | Hidden | Commented out; their URLs show the 404 page |
-| Deposit, Withdraw | Hidden | Commented out before this log started |
+| Deposit, Withdraw | Enabled | Only for users with `isSelfRegistered: true` in `/users/me`; others don't see the links and are sent home |
 | Forgot password | Enabled | `/forgot-password` page, linked below the login password field |
 | Demo login | Hidden | Commented out before this log started |
 
@@ -57,6 +57,7 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 
 - [ ] Test a full registration with a real phone number and OTP
 - [ ] Test a full password reset with a real phone number and OTP
+- [ ] Test deposit and withdraw against the backend with a self-registered user
 - [ ] Staging returned no casino games on 2026-12-29, so the casino page is empty there
 - [ ] Staging `/system` returned `{}` on 2026-12-29, so registration cannot be switched on or off from the backend
 - [ ] Set `VITE_APP_NAME` and `VITE_APP_LINK` in the `.env` on each server, then rebuild (`.env` is not in git)
@@ -64,6 +65,11 @@ Uncomment the racing entries in the files above, plus the racing routes in `src/
 - [ ] `npm run lint` fails: `.eslintrc.cjs` extends a config that cannot be found
 
 ## Change log
+
+### 2027-01-02
+
+- Enabled the deposit and withdraw pages and their links in the sidebar, profile menu and tablet header. Only self-registered users can use them; the check is `useCanDepositWithdraw` in `src/hooks/redux.ts`. The `/system` deposit/withdrawal settings are not used.
+- Replaced `FeatureRoute` with `SelfRegisteredRoute`. The old one had the check reversed and sent self-registered users to the home page. The new one also waits for the profile to load, so refreshing the page works.
 
 ### 2026-12-31
 

@@ -7,7 +7,7 @@ import HeaderSearch from './HeaderSearch';
 import { useIsAuthenticated } from '@/hooks';
 import { useGetUserProfileQuery, useGetUserWalletsQuery } from '@/store/api/userApi';
 import { useGetFixtureCountsQuery } from '@/store/api/eventsApi';
-import { useIsDemoUser, useIsSelfRegistered, useUserCreatedBy } from '@/hooks/redux';
+import { useCanDepositWithdraw, useIsDemoUser } from '@/hooks/redux';
 import { useTheme } from '@/context/ThemeContext';
 
 interface HeaderProps {
@@ -30,8 +30,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
   const [openDrawer, setOpenDrawer] = useState(false);
   const isAuthenticated = useIsAuthenticated();
   const isDemoUser = useIsDemoUser();
-  const isSelfRegistered = useIsSelfRegistered();
-  const userCreatedBy = useUserCreatedBy();
+  const canDepositWithdraw = useCanDepositWithdraw();
   const { theme, toggleTheme } = useTheme();
 
   useGetUserProfileQuery(undefined, { skip: !isAuthenticated });
@@ -106,30 +105,22 @@ const Header = ({ sidebarOpen, setSidebarOpen }: HeaderProps) => {
                 </button>
                 {isAuthenticated ? (
                   <>
-                    {/* <div className="hidden md:flex lg:hidden gap-[6px]">
-                    {!isDemoUser &&
-                      (isSelfRegistered || userCreatedBy === 'OWNER'
-                        ? systemSettings?.deposit?.selection
-                        : true) && (
+                    {canDepositWithdraw && (
+                      <div className="hidden md:flex lg:hidden gap-[6px]">
                         <Link
                           to="/deposit"
                           className="px-[16px] py-2 text-white text-[12px] sm:text-[14px] rounded-[50px] bg-[#111020] border border-secondaryBg flex items-center gap-1 justify-center font-bold [filter:var(--btn-dropshadow)] hover:bg-[#fec733]"
                         >
                           Deposit
                         </Link>
-                      )}
-                    {!isDemoUser &&
-                      (isSelfRegistered || userCreatedBy === 'OWNER'
-                        ? systemSettings?.withdrawal?.selection
-                        : true) && (
                         <Link
                           to="/withdraw"
                           className="px-[16px] py-2 text-white text-[12px] sm:text-[14px] rounded-[50px] bg-[#111020] border border-secondaryBg flex items-center gap-1 justify-center font-bold [filter:var(--btn-dropshadow)] hover:bg-[#fec733]"
                         >
                           Withdraw
                         </Link>
-                      )}
-                  </div> */}
+                      </div>
+                    )}
                     <button
                       onClick={() => setOpenDrawer(true)}
                       aria-label="Profile"

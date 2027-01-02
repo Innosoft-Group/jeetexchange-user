@@ -10,7 +10,7 @@ import { useAppDispatch, useLockBodyScroll } from '@/hooks';
 import { logout } from '@/store';
 import { apiSlice } from '@/store/api/apiSlice';
 import UnsettledBetModal from '@/components/common/UnsettledBetModal';
-import { useIsDemoUser, useAppSelector } from '@/hooks/redux';
+import { useIsDemoUser, useAppSelector, useCanDepositWithdraw } from '@/hooks/redux';
 import { useGetUserReferenceQuery } from '@/store/api/userApi';
 
 interface ProfileDrawerProps {
@@ -27,8 +27,7 @@ const ProfileDrawer = ({ open, onClose }: ProfileDrawerProps) => {
   const isDemoUser = useIsDemoUser();
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const username = useAppSelector((state) => state.user.profile?.username ?? '');
-  const isSelfRegistered = useAppSelector((state) => state.user.profile?.isSelfRegistered ?? false);
-  const userCreatedBy = useAppSelector((state) => state.user.profile?.createdBy ?? null);
+  const canDepositWithdraw = useCanDepositWithdraw();
 
   const balance = useAppSelector((state) => state.wallet.mainBalance);
   const exposure = useAppSelector((state) => state.wallet.exposure);
@@ -129,46 +128,38 @@ const ProfileDrawer = ({ open, onClose }: ProfileDrawerProps) => {
           </div>
           {/* Profile Menu */}
           <div className="px-4 py-[10px]">
-            {/* {isAuthenticated &&
-              !isDemoUser &&
-              (isSelfRegistered || userCreatedBy === 'OWNER'
-                ? systemSettings?.deposit?.selection
-                : true) && (
-                <NavLink
-                  to="/deposit"
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `p-[3px] mb-[2px] text-sm font-semibold flex items-center hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] rounded-tl-[50px] rounded-bl-[50px] ${
-                      isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
-                    }`
-                  }
-                >
-                  <div className="bg-sideMenuBg size-[35px] rounded-[50px] mr-[7px] flex items-center justify-center">
-                    <Icons.Deposit className="text-green-400" size={18} />
-                  </div>
-                  <span className="font-semibold text-[#1f2c38] dark:text-white">Deposit</span>
-                </NavLink>
-              )} */}
-            {/* {isAuthenticated &&
-              !isDemoUser &&
-              (isSelfRegistered || userCreatedBy === 'OWNER'
-                ? systemSettings?.withdrawal?.selection
-                : true) && (
-                <NavLink
-                  to="/withdraw"
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `p-[3px] mb-[2px] text-sm font-semibold flex items-center hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] rounded-tl-[50px] rounded-bl-[50px] ${
-                      isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
-                    }`
-                  }
-                >
-                  <div className="bg-sideMenuBg size-[35px] rounded-[50px] mr-[7px] flex items-center justify-center">
-                    <Icons.Withdraw className="text-red-400" size={18} />
-                  </div>
-                  <span className="font-semibold text-[#1f2c38] dark:text-white">Withdraw</span>
-                </NavLink>
-              )} */}
+            {isAuthenticated && canDepositWithdraw && (
+              <NavLink
+                to="/deposit"
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `p-[3px] mb-[2px] text-sm font-semibold flex items-center hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] rounded-tl-[50px] rounded-bl-[50px] ${
+                    isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
+                  }`
+                }
+              >
+                <div className="bg-sideMenuBg size-[35px] rounded-[50px] mr-[7px] flex items-center justify-center">
+                  <Icons.Deposit className="text-green-400" size={18} />
+                </div>
+                <span className="font-semibold text-[#1f2c38] dark:text-white">Deposit</span>
+              </NavLink>
+            )}
+            {isAuthenticated && canDepositWithdraw && (
+              <NavLink
+                to="/withdraw"
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `p-[3px] mb-[2px] text-sm font-semibold flex items-center hover:bg-[linear-gradient(90deg,#fec733,#18162a00)] rounded-tl-[50px] rounded-bl-[50px] ${
+                    isActive ? 'bg-[linear-gradient(90deg,#fec733,#18162a00)]' : ''
+                  }`
+                }
+              >
+                <div className="bg-sideMenuBg size-[35px] rounded-[50px] mr-[7px] flex items-center justify-center">
+                  <Icons.Withdraw className="text-red-400" size={18} />
+                </div>
+                <span className="font-semibold text-[#1f2c38] dark:text-white">Withdraw</span>
+              </NavLink>
+            )}
             {(isDemoUser
               ? profileDrawerItems.filter((item) => item.id === 7)
               : profileDrawerItems

@@ -26,9 +26,12 @@ import {
   // RacingPage,
   // RacingInside,
   ReferralPage,
+  DepositPage,
+  WithdrawPage,
 } from '@/routes';
 import ModalManager from './components/ModalManager';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { SelfRegisteredRoute } from './components/common/SelfRegisteredRoute';
 import ScrollToTop from './components/common/ScrollToTop';
 import { useBfcacheAuthGuard, useReferralRedirect } from '@/hooks';
 // Only cricket is live for now. Add 'Football' / 'Tennis' back to restore their pages.
@@ -104,22 +107,22 @@ export function App() {
             <Route path="/results" element={<ResultsPage />} />
             <Route path="/referral" element={<ReferralPage />} />
             <Route path="/GAME/:id" element={<GamePage />} />
-            {/* <Route
+            <Route
               path="/deposit"
               element={
-                <FeatureRoute feature="deposit">
+                <SelfRegisteredRoute>
                   <DepositPage />
-                </FeatureRoute>
+                </SelfRegisteredRoute>
               }
             />
             <Route
               path="/withdraw"
               element={
-                <FeatureRoute feature="withdrawal">
+                <SelfRegisteredRoute>
                   <WithdrawPage />
-                </FeatureRoute>
+                </SelfRegisteredRoute>
               }
-            /> */}
+            />
           </Route>
         </Route>
 
